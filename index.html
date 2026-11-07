@@ -20,9 +20,15 @@
 
   <!-- ============ First screen: who, what, how to reach ============ -->
   <header class="intro">
-    <div>
-      <h1>Emircan Erol</h1>
-      <p class="role">MSc student in Artificial Intelligence, <a href="https://www.ku.edu.tr/en/">Koç University</a>, Istanbul</p>
+    <div class="identity">
+      <img class="avatar" src="images/profile.jpg" alt="" width="76" height="76">
+      <div>
+        <h1>Emircan Erol <button type="button" class="say-name" aria-label="Hear how to pronounce Emircan Erol" title="Pronunciation: eh-meer-JAHN eh-ROHL">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6 M18 6.5a7.8 7.8 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        </button></h1>
+        <p class="role">MSc student in Artificial Intelligence, <a href="https://www.ku.edu.tr/en/">Koç University</a>, Istanbul</p>
+      </div>
+    </div>
 
       <!-- TODO: edit the bio in your own words; .em = bold + colored -->
       <p>
@@ -57,8 +63,6 @@
         </a>
         <a class="cv-link" href="cv.html">CV</a>
       </nav>
-    </div>
-    <img class="portrait" src="images/profile.jpg" alt="Emircan Erol" width="190" height="190">
   </header>
 
   <!-- Quick facts: the 10-second version for recruiters and busy readers -->
@@ -157,16 +161,6 @@
     <p>Last updated November 2026.</p>
   </footer>
 </main>
-<script>
-  // abstract / bibtex toggles
-  for (const button of document.querySelectorAll("[aria-controls]")) {
-    const panel = document.getElementById(button.getAttribute("aria-controls"));
-    button.addEventListener("click", () => {
-      const open = button.getAttribute("aria-expanded") !== "true";
-      button.setAttribute("aria-expanded", open);
-      panel.hidden = !open;
-    });
-  }
-</script>
+<script src="site.js"></script>
 </body>
 </html>
