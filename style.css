@@ -105,6 +105,16 @@ p { margin: 0 0 12px; }
 
 footer { margin-top: 56px; font: 0.82rem var(--sans); color: var(--muted); }
 
+/* ---- CV page: the dense view ---- */
+.cv-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 28px; font: 0.92rem var(--sans); }
+button.cv-link { background: none; cursor: pointer; }
+.cv-contact { font: 0.9rem/1.8 var(--sans); }
+.cv-contact a + a::before { content: "/"; color: var(--muted); opacity: 0.5; margin: 0 8px; }
+.cv h2 { margin-top: 36px; }
+.entries ul { margin: 6px 0 0; padding-left: 1.1em; font-size: 0.97rem; }
+.entries ul li { margin-bottom: 3px; }
+.cv-skills { margin-top: 0; }
+
 @media (max-width: 640px) {
   main { padding-top: 32px; }
   .intro { grid-template-columns: 1fr; gap: 16px; }
@@ -114,4 +124,16 @@ footer { margin-top: 56px; font: 0.82rem var(--sans); color: var(--muted); }
   .facts dd { margin-bottom: 8px; }
   .news li { grid-template-columns: 1fr; gap: 0; margin-bottom: 10px; }
   .entry-head { flex-direction: column; gap: 0; }
+}
+
+@media print {
+  :root { --bg: #fff; --text: #000; --muted: #444; --rule: #bbb; --link: #000; --em: #000; --highlight: #fff; }
+  @page { margin: 14mm 14mm; }
+  body { font-size: 10pt; line-height: 1.45; }
+  main { max-width: none; padding: 0; }
+  .cv-bar, footer { display: none; }
+  h1 { font-size: 20pt; }
+  h2 { margin: 14px 0 8px; padding-bottom: 3px; font-size: 12pt; }
+  .entries li { margin-bottom: 8px; break-inside: avoid; }
+  .facts { padding: 0; }
 }
