@@ -49,8 +49,15 @@ p { margin: 0 0 12px; }
 .intro { display: grid; grid-template-columns: minmax(0, 1fr) 190px; gap: 36px; align-items: start; }
 .role { font-family: var(--sans); font-size: 0.95rem; color: var(--muted); margin: 6px 0 18px; }
 .portrait { width: 190px; height: 190px; border-radius: 50%; object-fit: cover; }
-.links { font-family: var(--sans); font-size: 0.93rem; margin: 16px 0 0; }
-.links a + a::before { content: "/"; color: var(--muted); opacity: 0.5; margin: 0 9px; }
+.links { display: flex; align-items: center; gap: 16px; margin: 18px 0 0; }
+.logo { display: inline-flex; color: var(--muted); transition: color 0.15s; }
+.logo:hover { color: var(--link); }
+.logo svg { width: 22px; height: 22px; fill: currentColor; }
+.cv-link {
+  font: 500 0.88rem/1 var(--sans); color: var(--link);
+  padding: 6px 12px; border: 1px solid currentColor; border-radius: 6px;
+}
+.cv-link:hover { background: var(--link); color: var(--bg); text-decoration: none; }
 
 /* Quick facts: the short version for anyone scanning */
 .facts {
