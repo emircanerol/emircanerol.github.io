@@ -16,10 +16,36 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+<div class="with-sidebar">
+
+  <!-- ============ Contents sidebar (sticky; follows the scroll) ============ -->
+  <aside class="sidebar" aria-label="Page contents">
+    <a class="sidebar-home" href="#about">
+      <img src="images/profile.jpg" alt="" width="30" height="30">
+      <span>Emircan Erol<small>AI researcher</small></span>
+    </a>
+
+    <nav class="toc" aria-labelledby="toc-title">
+      <p class="toc-title" id="toc-title">On this page</p>
+      <span class="toc-marker" aria-hidden="true"></span>
+      <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#news">News</a></li>
+        <li><a href="#research">Research</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#education">Education</a></li>
+      </ul>
+    </nav>
+
+    <div class="sidebar-actions">
+      <a class="cv-link" href="cv.html">Full CV</a>
+    </div>
+  </aside>
+
 <main>
 
   <!-- ============ First screen: who, what, how to reach ============ -->
-  <header class="intro">
+  <header class="intro" id="about">
     <div class="identity">
       <img class="avatar" src="images/profile.jpg" alt="" width="76" height="76">
       <div>
@@ -161,6 +187,7 @@
     <p>Last updated November 2026.</p>
   </footer>
 </main>
+</div>
 <script src="site.js"></script>
 </body>
 </html>

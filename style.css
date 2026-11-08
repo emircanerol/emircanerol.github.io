@@ -52,11 +52,6 @@ p { margin: 0 0 12px; }
 .identity { display: flex; align-items: center; gap: 18px; margin-bottom: 22px; }
 .avatar { width: 76px; height: 76px; border-radius: 50%; object-fit: cover; flex-shrink: 0; box-shadow: 0 0 0 1px var(--rule); }
 .role { font-family: var(--sans); font-size: 0.95rem; color: var(--muted); margin: 4px 0 0; }
-/* On the home page, when the window has room, the photo hangs in the left margin so the
-   name lines up with the text column below it. (76px photo + 18px gap = 94px) */
-@media (min-width: 1000px) {
-  .intro .identity { margin-left: -94px; }
-}
 
 /* Speaker button that plays the name */
 .say-name {
@@ -130,15 +125,14 @@ p { margin: 0 0 12px; }
 footer { margin-top: 56px; font: 0.82rem var(--sans); color: var(--muted); }
 
 /* ==========================================================================
-   CV page: docs-style layout with a contents sidebar that follows the scroll
+   Docs-style layout (home and CV): a contents sidebar that follows the scroll
    ========================================================================== */
-.cv-layout {
+.with-sidebar {
   display: grid; grid-template-columns: 248px minmax(0, 1fr);
   max-width: 1120px; margin: 0 auto;
 }
-.cv-layout main { max-width: 760px; margin: 0; padding: 56px 48px 80px; }
-.cv-layout section { scroll-margin-top: 24px; }
-.cv-layout .entries > li { scroll-margin-top: 24px; }
+.with-sidebar main { max-width: 760px; margin: 0; padding: 56px 48px 80px; }
+.with-sidebar section, .with-sidebar [id] { scroll-margin-top: 24px; }
 
 .sidebar {
   position: sticky; top: 0; align-self: start;
@@ -188,16 +182,16 @@ footer { margin-top: 56px; font: 0.82rem var(--sans); color: var(--muted); }
 .cv-contact { font: 0.9rem/1.9 var(--sans); margin: 0; }
 .cv-contact a { white-space: nowrap; }
 .cv-contact a + a::before { content: "/"; color: var(--muted); opacity: 0.5; margin: 0 8px; }
-.cv-layout h2 { margin-top: 44px; }
+.with-sidebar h2 { margin-top: 44px; }
 .cv-skills { margin-top: 0; }
 
 /* ==========================================================================
    Small screens
    ========================================================================== */
 @media (max-width: 900px) {
-  .cv-layout { display: block; }
-  .cv-layout main { padding: 24px 20px 64px; margin: 0 auto; }
-  .cv-layout section, .cv-layout .entries > li { scroll-margin-top: 64px; }
+  .with-sidebar { display: block; }
+  .with-sidebar main { padding: 24px 20px 64px; margin: 0 auto; }
+  .with-sidebar section, .with-sidebar [id] { scroll-margin-top: 64px; }
 
   /* The sidebar becomes a sticky strip of section links */
   .sidebar {
@@ -242,12 +236,12 @@ footer { margin-top: 56px; font: 0.82rem var(--sans); color: var(--muted); }
   :root { --bg: #fff; --text: #000; --muted: #444; --rule: #bbb; --link: #000; --em: #000; --highlight: #fff; }
   @page { margin: 14mm; }
   body { font-size: 10pt; line-height: 1.45; }
-  .cv-layout { display: block; }
+  .with-sidebar { display: block; }
   .sidebar, .say-name, footer { display: none !important; }
-  main, .cv-layout main { max-width: none; padding: 0; }
+  main, .with-sidebar main { max-width: none; padding: 0; }
   .avatar { width: 56px; height: 56px; }
   h1 { font-size: 20pt; }
-  h2, .cv-layout h2 { margin: 14px 0 8px; padding-bottom: 3px; font-size: 12pt; }
+  h2, .with-sidebar h2 { margin: 14px 0 8px; padding-bottom: 3px; font-size: 12pt; }
   .entries > li { margin-bottom: 8px; break-inside: avoid; }
   .facts { padding: 0; }
 }
