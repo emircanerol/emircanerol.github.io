@@ -120,14 +120,17 @@ p { margin: 0 0 12px; }
 .authors { font-size: 0.97rem; }
 .venue { font-size: 0.97rem; color: var(--muted); }
 .venue b { color: var(--text); font-weight: 600; }
-.pub-links { display: flex; flex-wrap: wrap; align-items: center; font-family: var(--sans); font-size: 0.88rem; margin: 3px 0; }
-.pub-links > * + *::before { content: "/"; color: var(--muted); opacity: 0.5; margin: 0 8px; }
-/* Where the paper lives (MIT Press, arXiv), as logos in the link colour, no slash between them */
+/* Where the paper lives (logos), then what opens on the page (ABS / BIB buttons) */
+.pub-links { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; font-family: var(--sans); margin: 6px 0; }
 .pub-links .logo { color: var(--link); }
 .pub-links .logo:hover { color: var(--text); }
 .pub-links .logo svg { height: 17px; width: auto; }
-.pub-links .logo + .logo { margin-left: 12px; }
-.pub-links .logo + .logo::before { content: none; }
+.pub-links .link-button {
+  font: 600 0.7rem/1 var(--sans); letter-spacing: 0.05em;
+  padding: 4px 7px; border: 1px solid var(--rule); border-radius: 5px;
+}
+.pub-links .link-button:hover { border-color: var(--link); text-decoration: none; }
+.pub-links .link-button[aria-expanded="true"] { background: var(--hover); border-color: var(--link); }
 .summary { margin-top: 8px !important; }
 .link-button { font: inherit; color: var(--link); background: none; border: 0; padding: 0; cursor: pointer; }
 .link-button:hover { text-decoration: underline; }
