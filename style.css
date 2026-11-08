@@ -193,7 +193,6 @@ footer { margin-top: 56px; font: 0.82rem var(--sans); color: var(--muted); }
 .cv-contact a { white-space: nowrap; }
 .cv-contact a + a::before { content: "/"; color: var(--muted); opacity: 0.5; margin: 0 8px; }
 .with-sidebar h2 { margin-top: 44px; }
-.cv-skills { margin-top: 0; }
 
 /* ==========================================================================
    Small screens
