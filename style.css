@@ -52,6 +52,11 @@ p { margin: 0 0 12px; }
 .identity { display: flex; align-items: center; gap: 18px; margin-bottom: 22px; }
 .avatar { width: 76px; height: 76px; border-radius: 50%; object-fit: cover; flex-shrink: 0; box-shadow: 0 0 0 1px var(--rule); }
 .role { font-family: var(--sans); font-size: 0.95rem; color: var(--muted); margin: 4px 0 0; }
+/* On the home page, when the window has room, the photo hangs in the left margin so the
+   name lines up with the text column below it. (76px photo + 18px gap = 94px) */
+@media (min-width: 1000px) {
+  .intro .identity { margin-left: -94px; }
+}
 
 /* Speaker button that plays the name */
 .say-name {
