@@ -1,26 +1,32 @@
 /* Simple academic pages: sans text, plain links.
-   Two accents: blue for links, red (bold) for the phrases a visitor should not miss. */
+   Colour: a complementary pair on cool neutrals (roughly 60-30-10).
+   - Neutrals (background, surfaces, text, rules) are all tinted toward one blue hue, so
+     nothing clashes with the accent.
+   - Blue is the single interactive colour: links, buttons, the contents marker.
+   - Amber, blue's complement, is kept for the few bold phrases a visitor should not miss,
+     so emphasis never looks clickable.
+   Every text colour passes WCAG AA (4.5:1) on both the background and the surfaces. */
 :root {
-  --bg: #fcfcfa;
-  --text: #1c1c1c;
-  --muted: #666;
-  --rule: #e4e4e0;
-  --link: #1a5fb4;
-  --em: #b42318;
-  --highlight: #fff7e0;
-  --hover: rgba(0, 0, 0, 0.045);
+  --bg: #fafbfc;
+  --surface: #f0f3f8;   /* quick-facts box, selected paper, BibTeX */
+  --text: #1a1f29;
+  --muted: #5b6474;
+  --rule: #e2e6ec;
+  --link: #2456c7;
+  --em: #a64b08;
+  --hover: rgba(36, 86, 199, 0.07);
   --sans: "Inter", -apple-system, system-ui, sans-serif;
 }
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: #141414;
-    --text: #e8e8e4;
-    --muted: #9a9a96;
-    --rule: #2c2c2a;
-    --link: #7fb0ff;
-    --em: #ff8a7a;
-    --highlight: #26221a;
-    --hover: rgba(255, 255, 255, 0.06);
+    --bg: #0f1218;
+    --surface: #181e28;
+    --text: #e6e9ef;
+    --muted: #949cab;
+    --rule: #252b36;
+    --link: #8cb4ff;
+    --em: #f0a35e;
+    --hover: rgba(140, 180, 255, 0.08);
   }
 }
 
@@ -81,7 +87,7 @@ p { margin: 0 0 12px; }
 .facts {
   display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 6px 16px;
   margin: 28px 0 0; padding: 16px 18px;
-  background: var(--highlight); border-radius: 8px;
+  background: var(--surface); border-radius: 8px;
   font-size: 0.97rem;
 }
 .facts dt { font: 500 0.88rem/1.75 var(--sans); color: var(--muted); }
@@ -94,7 +100,7 @@ p { margin: 0 0 12px; }
 
 /* ---- Publications ---- */
 .pub { padding: 14px 16px; margin: 0 -16px; border-radius: 8px; }
-.pub.selected { background: var(--highlight); }
+.pub.selected { background: var(--surface); }
 .pub p { margin: 3px 0; }
 .authors { font-size: 0.97rem; }
 .venue { font-size: 0.97rem; color: var(--muted); }
@@ -108,7 +114,7 @@ p { margin: 0 0 12px; }
 .panel { margin: 10px 0 4px; font-size: 0.95rem; color: var(--muted); }
 .bibtex {
   margin: 10px 0 4px; padding: 12px 14px; overflow-x: auto;
-  background: var(--highlight); border-radius: 6px;
+  background: var(--surface); border-radius: 6px;
   font: 0.78rem/1.55 ui-monospace, Menlo, monospace; color: var(--text);
 }
 
@@ -233,7 +239,7 @@ footer { margin-top: 56px; font: 0.82rem var(--sans); color: var(--muted); }
    Print: the CV page becomes a clean document
    ========================================================================== */
 @media print {
-  :root { --bg: #fff; --text: #000; --muted: #444; --rule: #bbb; --link: #000; --em: #000; --highlight: #fff; }
+  :root { --bg: #fff; --text: #000; --muted: #444; --rule: #bbb; --link: #000; --em: #000; --surface: #fff; }
   @page { margin: 14mm; }
   body { font-size: 10pt; line-height: 1.45; }
   .with-sidebar { display: block; }
