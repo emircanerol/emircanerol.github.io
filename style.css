@@ -120,8 +120,14 @@ p { margin: 0 0 12px; }
 .authors { font-size: 0.97rem; }
 .venue { font-size: 0.97rem; color: var(--muted); }
 .venue b { color: var(--text); font-weight: 600; }
-.pub-links { font-family: var(--sans); font-size: 0.88rem; margin: 3px 0; }
+.pub-links { display: flex; flex-wrap: wrap; align-items: center; font-family: var(--sans); font-size: 0.88rem; margin: 3px 0; }
 .pub-links > * + *::before { content: "/"; color: var(--muted); opacity: 0.5; margin: 0 8px; }
+/* Where the paper lives (MIT Press, arXiv), as logos in the link colour, no slash between them */
+.pub-links .logo { color: var(--link); }
+.pub-links .logo:hover { color: var(--text); }
+.pub-links .logo svg { height: 17px; width: auto; }
+.pub-links .logo + .logo { margin-left: 12px; }
+.pub-links .logo + .logo::before { content: none; }
 .summary { margin-top: 8px !important; }
 .link-button { font: inherit; color: var(--link); background: none; border: 0; padding: 0; cursor: pointer; }
 .link-button:hover { text-decoration: underline; }
