@@ -189,9 +189,6 @@ footer { margin-top: 56px; font: 0.82rem var(--sans); color: var(--muted); }
 
 .cv-header { margin-bottom: 8px; }
 .cv-header .identity { margin-bottom: 14px; }
-.cv-contact { font: 0.9rem/1.9 var(--sans); margin: 0; }
-.cv-contact a { white-space: nowrap; }
-.cv-contact a + a::before { content: "/"; color: var(--muted); opacity: 0.5; margin: 0 8px; }
 .with-sidebar h2 { margin-top: 44px; }
 
 /* ==========================================================================
