@@ -44,8 +44,23 @@ a:hover { text-decoration: underline; }
 .em { color: var(--em); font-weight: 600; }
 strong { font-weight: 600; }
 
-/* The name, set in a handwritten script; Italianno runs small, hence the large size */
-h1 { font: 400 3.6rem/1 "Italianno", cursive; margin: 0; letter-spacing: 0; }
+/* The name is drawn, not typed: images/name.svg is "Emircan Erol" outlined from the
+   Zombiess brush script (YonTypeStudio, free for personal use), used as a mask so it takes
+   the text colour in light and dark mode. The real text stays in the heading for search
+   engines and screen readers. h1's font-size sets the drawing's height. */
+h1 { font-size: 2.6rem; line-height: 1; margin: 0; }
+.name-mark {
+  display: inline-block; vertical-align: middle;
+  height: 1em; aspect-ratio: 4376 / 699;   /* the SVG's viewBox */
+  background-color: currentColor;
+  -webkit-mask: url(images/name.svg) no-repeat center / contain;
+  mask: url(images/name.svg) no-repeat center / contain;
+  -webkit-print-color-adjust: exact; print-color-adjust: exact;
+}
+.visually-hidden {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip-path: inset(50%); white-space: nowrap;
+}
 h2 {
   font: 600 1.2rem/1.3 var(--sans); letter-spacing: -0.01em;
   margin: 48px 0 16px; padding-bottom: 8px;
@@ -221,7 +236,7 @@ footer { margin-top: 56px; font: 0.82rem var(--sans); color: var(--muted); }
 
 @media (max-width: 640px) {
   main { padding-top: 32px; }
-  h1 { font-size: 3rem; }
+  h1 { font-size: 2.1rem; }
   .avatar { width: 60px; height: 60px; }
   .identity { gap: 14px; }
   .facts { grid-template-columns: 1fr; gap: 0; }
@@ -246,7 +261,7 @@ footer { margin-top: 56px; font: 0.82rem var(--sans); color: var(--muted); }
   .sidebar, .say-name, footer { display: none !important; }
   main, .with-sidebar main { max-width: none; padding: 0; }
   .avatar { width: 56px; height: 56px; }
-  h1 { font-size: 30pt; }
+  h1 { font-size: 24pt; }
   h2, .with-sidebar h2 { margin: 14px 0 8px; padding-bottom: 3px; font-size: 12pt; }
   .entries > li { margin-bottom: 8px; break-inside: avoid; }
   .facts { padding: 0; }
