@@ -115,6 +115,16 @@ p { margin: 0 0 12px; }
 
 /* ---- Publications ---- */
 .pub { padding: 14px 16px; margin: 0 -16px; border-radius: 8px; }
+/* Figure beside the paper (as on jonbarron.info); the abstract and BibTeX open full width below */
+.pub:has(.pub-figure) { display: grid; grid-template-columns: 200px minmax(0, 1fr); column-gap: 20px; align-items: start; }
+.pub > .panel, .pub > .bibtex { grid-column: 1 / -1; }
+.pub-figure {
+  display: block; margin-top: 4px; padding: 6px;
+  background: #fff;   /* paper figures are drawn on white; keep them on white in dark mode too */
+  border-radius: 6px; box-shadow: 0 0 0 1px var(--rule);
+}
+.pub-figure:hover { box-shadow: 0 0 0 1px var(--link); }
+.pub-figure img { display: block; width: 100%; height: auto; }
 .pub.selected { background: var(--surface); }
 .pub p { margin: 3px 0; }
 .authors { font-size: 0.97rem; }
@@ -252,6 +262,8 @@ footer { margin-top: 56px; font: 0.82rem var(--sans); color: var(--muted); }
   .facts dd { margin-bottom: 8px; }
   .news li { grid-template-columns: 1fr; gap: 0; margin-bottom: 10px; }
   .entry-head { flex-direction: column; gap: 0; }
+  .pub:has(.pub-figure) { grid-template-columns: 1fr; }
+  .pub-figure { max-width: 300px; margin-bottom: 10px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
