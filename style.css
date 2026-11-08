@@ -180,6 +180,12 @@ footer { margin-top: 56px; font: 0.82rem var(--sans); color: var(--muted); }
 .sidebar-actions { margin-top: auto; padding-top: 24px; display: flex; flex-direction: column; gap: 8px; }
 .sidebar-actions .cv-link { text-align: center; }
 .sidebar-note { font-size: 0.78rem; color: var(--muted); margin: 0; }
+/* A plain link under the contents, styled like its entries (home page: link to the CV) */
+.sidebar-link {
+  display: block; margin-top: 18px; padding: 5px 10px 5px 15px;
+  font-size: 0.9rem; color: var(--muted); border-radius: 6px;
+}
+.sidebar-link:hover { color: var(--text); background: var(--hover); text-decoration: none; }
 
 .cv-header { margin-bottom: 8px; }
 .cv-header .identity { margin-bottom: 14px; }
@@ -209,7 +215,7 @@ footer { margin-top: 56px; font: 0.82rem var(--sans); color: var(--muted); }
     backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
   }
   .sidebar-home { margin: 0; padding: 2px; }
-  .sidebar-home span, .toc-title, .sidebar-note, .toc ul ul, .toc-marker { display: none; }
+  .sidebar-home span, .toc-title, .sidebar-note, .sidebar-link, .toc ul ul, .toc-marker { display: none; }
   .toc { flex: 1; min-width: 0; overflow-x: auto; scrollbar-width: none; }
   .toc::-webkit-scrollbar { display: none; }
   .toc > ul { display: flex; border-left: 0; }
