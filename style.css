@@ -1,10 +1,10 @@
 /* Simple academic pages: sans text, plain links.
-   Colour: a complementary pair on cool neutrals (roughly 60-30-10).
-   - Neutrals (background, surfaces, text, rules) are all tinted toward one blue hue, so
-     nothing clashes with the accent.
+   Colour: an analogous blue-violet scheme on cool neutrals (roughly 60-30-10).
+   - Neutrals (background, surfaces, text, rules) are all tinted toward the same blue, so
+     nothing clashes with the accents.
    - Blue is the single interactive colour: links, buttons, the contents marker.
-   - Amber, blue's complement, is kept for the few bold phrases a visitor should not miss,
-     so emphasis never looks clickable.
+   - Violet, blue's neighbour on the colour wheel, marks the few bold phrases a visitor
+     should not miss: related enough to stay calm, distinct enough not to look clickable.
    Every text colour passes WCAG AA (4.5:1) on both the background and the surfaces. */
 :root {
   --bg: #fafbfc;
@@ -13,7 +13,7 @@
   --muted: #5b6474;
   --rule: #e2e6ec;
   --link: #2456c7;
-  --em: #a64b08;
+  --em: #6a3dc0;
   --hover: rgba(36, 86, 199, 0.07);
   --sans: "Inter", -apple-system, system-ui, sans-serif;
 }
@@ -25,7 +25,7 @@
     --muted: #949cab;
     --rule: #252b36;
     --link: #8cb4ff;
-    --em: #f0a35e;
+    --em: #c3a6ff;
     --hover: rgba(140, 180, 255, 0.08);
   }
 }
